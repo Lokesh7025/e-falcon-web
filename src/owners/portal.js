@@ -94,7 +94,7 @@ function renderGarage(v) {
 
   $('[data-v-greeting]').textContent = `Welcome back, ${v.owner.name.split(' ')[0]}`;
   $('[data-v-model]').textContent = v.model;
-  $('[data-v-age]').innerHTML = `Owned for <b>${age.text}</b> · ${v.odometerKm.toLocaleString('en-IN')} km · ${esc(store.colours.find((c) => c.id === v.colour)?.name || '')}`;
+  $('[data-v-age]').innerHTML = `Owned for <b>${age.text}</b> · ${v.odometerKm.toLocaleString('en-IN')} km · ${esc(store.colours.find((c) => c.id === v.colour)?.name || store.colours[0].name)}`;
   $('[data-v-record]').innerHTML = [
     ['Model code', v.modelCode], ['VIN', v.vin], ['Serial no.', v.serial], ['Purchased', store.fmtDate(v.purchaseDate)],
     ['Motor no.', v.motorNo], ['Battery pack no.', v.batteryNo], ['Controller no.', v.controllerNo], ['Home dealer', centre.city],
@@ -145,7 +145,7 @@ function renderGarage(v) {
 
 /* ---------------- 3D turntable ---------------- */
 function initTurntable(v) {
-  const hex = store.colours.find((c) => c.id === v.colour)?.hex || '#c4161c';
+  const hex = store.colours.find((c) => c.id === v.colour)?.hex || '#2477b8';
   if (!viewerPromise) {
     viewerPromise = import('../lib/viewer.js').then(({ createViewer }) => createViewer($('.garage-canvas'), { maxDpr: 1.75 })).then((vw) => {
       viewer = vw;

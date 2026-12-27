@@ -12,7 +12,7 @@ export const DEMO_VIN = 'MA9EF27A1TN000427';
 export const DEMO_PHONE = '9840000427';
 
 export const colours = [
-  { id: 'signal-red', name: 'Signal Red', hex: '#c4161c' },
+  { id: 'synapse-blue', name: 'Synapse Blue', hex: '#2477b8' },
   { id: 'graphite', name: 'Graphite', hex: '#4a4c52' },
   { id: 'field-olive', name: 'Field Olive', hex: '#5d6b32' },
 ];
@@ -35,7 +35,7 @@ function demoData() {
       motorNo: 'BL5K-24-11873',
       batteryNo: 'LFP48-24-03318',
       controllerNo: 'CTL5K-24-07741',
-      colour: 'signal-red',
+      colour: 'synapse-blue',
       purchaseDate: purchase,
       dealer: 'CBE',
       odometerKm: 2960,
@@ -107,7 +107,7 @@ export function register(data) {
     motorNo: 'Pending dealer verification',
     batteryNo: 'Pending dealer verification',
     controllerNo: 'Pending dealer verification',
-    colour: data.colour || 'signal-red',
+    colour: data.colour || 'synapse-blue',
     purchaseDate: data.purchaseDate,
     dealer: centre.id,
     odometerKm: Math.max(0, Number(data.odometer) || 0),
