@@ -21,7 +21,7 @@ function loadModel(onProgress) {
 }
 
 export async function createViewer(canvas, opts = {}) {
-  const { background = 0x0b0b0c, grid = true, shadows = true, onProgress, maxDpr = 2 } = opts;
+  const { background = 0x001a40, grid = true, shadows = true, onProgress, maxDpr = 2 } = opts;
   const small = matchMedia('(max-width: 760px)').matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -41,7 +41,7 @@ export async function createViewer(canvas, opts = {}) {
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
 
-  // Lights: cool key from front-left, red rim from behind, low fill.
+  // Lights: cool key from front-left, blue rim from behind, low fill.
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(3.5, 6, 4);
   key.castShadow = shadows;
@@ -50,10 +50,10 @@ export async function createViewer(canvas, opts = {}) {
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.02;
   scene.add(key, key.target);
-  const rim = new THREE.DirectionalLight(0xff2a1a, 3.2);
+  const rim = new THREE.DirectionalLight(0x4fb4e8, 3.2);
   rim.position.set(-4, 2.5, -3.5);
   scene.add(rim);
-  const fill = new THREE.HemisphereLight(0xdde3ff, 0x140808, 0.5);
+  const fill = new THREE.HemisphereLight(0xdde3ff, 0x06142c, 0.5);
   scene.add(fill);
 
   // Ground: shadow catcher plus a fine engineering grid that fades into fog.
@@ -63,7 +63,7 @@ export async function createViewer(canvas, opts = {}) {
   scene.add(ground);
   let gridHelper;
   if (grid) {
-    gridHelper = new THREE.GridHelper(40, 80, 0x5a1a17, 0x241d1d);
+    gridHelper = new THREE.GridHelper(40, 80, 0x377d9c, 0x1d4a7d);
     gridHelper.material.transparent = true;
     gridHelper.material.opacity = 0.55;
     gridHelper.position.y = 0.001;
@@ -92,6 +92,9 @@ export async function createViewer(canvas, opts = {}) {
       });
     }
   });
+  // The exported model carries the old red paint; recolour it to the Synapse blues.
+  materials.frame?.color.set('#2477b8');
+  materials.accent?.color.set('#73c0cf');
   if (materials.panel) {
     materials.panel.transparent = true;
     materials.panel.depthWrite = true;
