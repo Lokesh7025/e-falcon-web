@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Owner portal | E-Falcon</title>
+  <meta name="description" content="Manage your E-Falcon: vehicle record, warranty, service booking and the RAKSH assistant." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="owners">
+  <a class="skip-link" href="#portal">Skip to content</a>
+  <header class="nav is-solid" data-open="false">
+    <a class="brandmark" href="/" data-shutter aria-label="E-Falcon home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28.1 9v14L16 30 3.9 23V9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5 24 9.5l-4.8 9.2L12.6 23z" fill="#e0262b"/></svg>
+      <span>E-Falcon</span><span class="brand-sub">Owners</span>
+    </a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="/" data-shutter>Showcase</a></li>
+      <li><a href="/#service" data-shutter>Dealers</a></li>
+      <li class="signed-in-only"><button type="button" class="nav-signout" data-signout>Sign out</button></li>
+    </ul>
+  </header>
+
+  <main id="portal" class="portal">
+    <!-- Signed out -->
+    <section class="gate wrap" data-view="gate" hidden>
+      <div class="gate-intro">
+        <h1 class="display">Your E&#8209;Falcon,<br /><span class="red">in one place.</span></h1>
+        <p class="lede">Check warranty, see when your next service is due, book a slot at your dealer, and get help from RAKSH any time.</p>
+        <ul class="gate-points">
+          <li><b>Vehicle record</b><span>VIN, serial, motor and battery numbers, age and odometer</span></li>
+          <li><b>Service booking</b><span>Live slots at 12 centres across Tamil Nadu</span></li>
+          <li><b>RAKSH assistant</b><span>Troubleshooting and warranty answers in English, Tamil and Hindi</span></li>
+        </ul>
+      </div>
+      <div class="gate-forms">
+        <div class="segmented gate-tabs" role="tablist" aria-label="Sign in or register">
+          <button type="button" role="tab" aria-selected="true" aria-controls="signin-form" data-gate-tab="signin">Sign in</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="register-form" data-gate-tab="register">Register a vehicle</button>
+        </div>
+
+        <form id="signin-form" class="panel gate-form" data-signin novalidate>
+          <div class="field"><label for="s-vin">VIN</label><input class="input mono" id="s-vin" name="vin" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="17 characters, on the frame plate" required /></div>
+          <div class="field"><label for="s-phone">Registered phone</label><input class="input" id="s-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required /></div>
+          <p class="field-error" role="alert" data-signin-error></p>
+          <div class="gate-actions">
+            <button class="btn" type="submit">Sign in <span class="arrow">→</span></button>
+            <button class="btn btn-ghost" type="button" data-demo>Use the demo vehicle</button>
+          </div>
+          <p class="muted small">Demo build: data stays on this device. <button type="button" class="link-btn" data-reset>Reset demo data</button></p>
+        </form>
+
+        <form id="register-form" class="panel gate-form" data-register novalidate hidden>
+          <div class="form-grid">
+            <div class="field"><label for="r-name">Owner name</label><input class="input" id="r-name" name="name" autocomplete="name" required /><span class="field-error" data-err="name"></span></div>
+            <div class="field"><label for="r-phone">Mobile</label><input class="input" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required /><span class="field-error" data-err="phone"></span></div>
+            <div class="field"><label for="r-email">Email <span class="muted">(optional)</span></label><input class="input" id="r-email" name="email" type="email" autocomplete="email" /></div>
+            <div class="field"><label for="r-centre">Home dealer</label><select class="select" id="r-centre" name="centre" data-centre-options></select></div>
+            <div class="field"><label for="r-vin">VIN</label><input class="input mono" id="r-vin" name="vin" maxlength="20" autocapitalize="characters" spellcheck="false" required /><span class="field-error" data-err="vin"></span></div>
+            <div class="field"><label for="r-serial">Serial number</label><input class="input mono" id="r-serial" name="serial" placeholder="EF27-XXX-000000" required /><span class="field-error" data-err="serial"></span></div>
+            <div class="field"><label for="r-variant">Model</label><select class="select" id="r-variant" name="variant" data-variant-options></select></div>
+            <div class="field"><label for="r-date">Purchase date</label><input class="input" id="r-date" name="purchaseDate" type="date" required /><span class="field-error" data-err="purchaseDate"></span></div>
+            <div class="field"><label for="r-odo">Odometer (km)</label><input class="input" id="r-odo" name="odometer" type="number" min="0" inputmode="numeric" value="0" /></div>
+            <fieldset class="field colour-field"><legend class="label">Colour</legend><div class="swatches" data-colour-options></div></fieldset>
+          </div>
+          <button class="btn" type="submit">Register and open my garage <span class="arrow">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Signed in -->
+    <div class="garage" data-view="garage" hidden>
+      <div class="garage-main">
+        <section class="vehicle-hero" aria-labelledby="v-title">
+          <div class="vehicle-stage">
+            <canvas class="garage-canvas" aria-label="Your E-Falcon in 3D. Drag to rotate." role="img"></canvas>
+            <span class="stage-hint mono" aria-hidden="true">Drag to rotate</span>
+          </div>
+          <div class="vehicle-id">
+            <p class="mono muted" data-v-greeting></p>
+            <h1 id="v-title" class="display" data-v-model></h1>
+            <p class="vehicle-age"><span data-v-age></span></p>
+            <dl class="record" data-v-record></dl>
+          </div>
+        </section>
+
+        <section class="gauges" aria-label="Vehicle status" data-gauges></section>
+
+        <div class="tabs" role="tablist" aria-label="Owner sections" data-tabs>
+          <button role="tab" aria-selected="true" aria-controls="tab-service" id="t-service" data-tab="service">Service</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-warranty" id="t-warranty" data-tab="warranty">Warranty</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-history" id="t-history" data-tab="history">History</button>
+          <button role="tab" aria-selected="false" aria-controls="tab-help" id="t-help" data-tab="help">Manual &amp; FAQ</button>
+          <span class="tab-ink" aria-hidden="true"></span>
+        </div>
+
+        <section class="tab-panel" id="tab-service" role="tabpanel" aria-labelledby="t-service">
+          <div class="service-layout">
+            <form class="panel booking" data-booking novalidate>
+              <h2>Book a service</h2>
+              <fieldset class="types"><legend class="visually-hidden">Service type</legend><div data-types></div></fieldset>
+              <div class="form-grid">
+                <div class="field"><label for="b-centre">Centre</label><select class="select" id="b-centre" name="centre" data-booking-centre></select></div>
+                <div class="field"><label for="b-date">Date</label><input class="input" id="b-date" name="date" type="date" required /></div>
+              </div>
+              <div class="field"><span class="label" id="slots-label">Time slot</span><div class="slots" role="radiogroup" aria-labelledby="slots-label" data-slots></div><p class="muted small" data-slots-note></p></div>
+              <div class="field"><label for="b-notes">Notes for the technician</label><textarea class="textarea" id="b-notes" name="notes" placeholder="Symptoms, fault codes, accessories to fit"></textarea></div>
+              <p class="field-error" role="alert" data-booking-error></p>
+              <button class="btn" type="submit">Confirm booking <span class="arrow">→</span></button>
+            </form>
+            <div class="upcoming">
+              <h2>Upcoming</h2>
+              <div data-upcoming></div>
+              <div class="odo-update panel">
+                <h3>Update odometer</h3>
+                <p class="muted small">Keeps service reminders accurate.</p>
+                <form class="odo-form" data-odo-form><input class="input" type="number" inputmode="numeric" min="0" aria-label="Odometer reading in km" data-odo-input /><button class="btn btn-ghost btn-small" type="submit">Save</button></form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-warranty" role="tabpanel" aria-labelledby="t-warranty" hidden>
+          <div data-warranty></div>
+        </section>
+
+        <section class="tab-panel" id="tab-history" role="tabpanel" aria-labelledby="t-history" hidden>
+          <ol class="timeline" data-history></ol>
+        </section>
+
+        <section class="tab-panel" id="tab-help" role="tabpanel" aria-labelledby="t-help" hidden>
+          <div class="help-grid">
+            <div>
+              <h2>Maintenance schedule</h2>
+              <div data-schedule></div>
+              <h2 class="mt">Troubleshooting</h2>
+              <div class="accordion" data-guides></div>
+            </div>
+            <div>
+              <h2>Frequently asked</h2>
+              <div class="accordion" data-faq></div>
+              <h2 class="mt">Manuals</h2>
+              <ul class="docs" data-docs></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="raksh" id="raksh" aria-label="RAKSH assistant" data-open="false" data-mode="offline">
+        <header class="raksh-head">
+          <div class="raksh-id">
+            <span class="raksh-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></span>
+            <div><b>RAKSH</b><span class="raksh-status" data-raksh-status>Connecting</span></div>
+          </div>
+          <select class="raksh-lang" data-raksh-lang aria-label="Reply language">
+            <option value="English">EN</option>
+            <option value="Tamil">தமிழ்</option>
+            <option value="Hindi">हिन्दी</option>
+          </select>
+          <button class="raksh-icon" type="button" data-raksh-clear aria-label="New conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <button class="raksh-icon raksh-close" type="button" data-raksh-close aria-label="Close assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="raksh-log" data-raksh-log role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="raksh-chips" data-raksh-chips></div>
+        <form class="raksh-input" data-raksh-form>
+          <label class="visually-hidden" for="raksh-text">Message RAKSH</label>
+          <textarea id="raksh-text" rows="1" placeholder="Describe a problem or ask anything"></textarea>
+          <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </form>
+      </aside>
+      <button class="raksh-fab" type="button" data-raksh-open aria-controls="raksh" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>
+        Ask RAKSH
+      </button>
+    </div>
+  </main>
+
+  <div class="shutter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <script type="module" src="/src/owners/portal.js"></script>
+</body>
+</html>
