@@ -1,24 +1,26 @@
 /* E-Falcon design system
  * Scene: an investor panel in a bright trade-fair hall looking at a black stage, and an owner
- * checking their vehicle on a phone at dusk. Dark stage, one signal red, engineering type.
+ * checking their vehicle on a phone at dusk. Navy stage, Synapse blue accents, engineering type.
+ * Palette from the Synapse sales deck: #002252, #237194, #377d9c, #73c0cf.
+ * The --red* names are kept from the first version; they now hold the blue accents.
  */
 @import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource-variable/jetbrains-mono';
 
 :root {
-  --bg: oklch(0.145 0.004 25);
-  --bg-raise: oklch(0.175 0.005 25);
-  --surface: oklch(0.2 0.006 25);
-  --surface-2: oklch(0.245 0.007 25);
-  --line: oklch(0.3 0.008 25);
-  --line-strong: oklch(0.42 0.01 25);
-  --ink: oklch(0.965 0.003 25);
-  --ink-2: oklch(0.8 0.008 25);
-  --ink-3: oklch(0.66 0.01 25);
-  --red: oklch(0.585 0.215 27);
-  --red-bright: oklch(0.68 0.2 28);
-  --red-deep: oklch(0.4 0.155 27);
-  --red-ink: oklch(0.985 0.01 25);
+  --bg: #001a40;
+  --bg-raise: #00204d;
+  --surface: #062a5c;
+  --surface-2: #0c356c;
+  --line: #1d4a7d;
+  --line-strong: #377d9c;
+  --ink: #f3f8fb;
+  --ink-2: #c3d5e2;
+  --ink-3: #94b0c5;
+  --red: #237194;
+  --red-bright: #73c0cf;
+  --red-deep: #17527a;
+  --red-ink: #f5fbff;
   --ok: oklch(0.76 0.14 150);
   --warn: oklch(0.82 0.14 80);
 
@@ -162,10 +164,10 @@ p { margin: 0; text-wrap: pretty; }
 .input::placeholder, .textarea::placeholder { color: var(--ink-3); }
 .input:hover, .select:hover, .textarea:hover { border-color: var(--ink-3); }
 .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--red-bright); background: var(--surface); }
-.input[aria-invalid='true'] { border-color: var(--red-bright); }
+.input[aria-invalid='true'] { border-color: var(--warn); }
 .textarea { min-height: 110px; resize: vertical; }
 .select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
-.field-error { color: var(--red-bright); font-size: 0.85rem; min-height: 0; }
+.field-error { color: var(--warn); font-size: 0.85rem; min-height: 0; }
 .form-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 
 .segmented { display: inline-flex; padding: 4px; gap: 4px; background: var(--bg-raise); border: 1px solid var(--line); border-radius: calc(var(--radius) + 2px); }
