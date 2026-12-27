@@ -29,9 +29,11 @@ To enable live mode, copy `.env.example` to `.env` and paste a free key from htt
 
 Knowledge base: `src/data/knowledge.js` (troubleshooting guides, warranty, maintenance, FAQ). Tools: `src/owners/tools.js`. Server: `server/raksh-core.js`.
 
-## Deploy (free)
+## Deploy
 
-Push the folder to GitHub and import it in Vercel. It detects Vite and serves `api/raksh.js` as a serverless function. Add `GROQ_API_KEY` under Project Settings > Environment Variables. Any static host also works, but RAKSH then stays in offline mode.
+Every push to `main` publishes to https://e-falcon-web.vercel.app automatically, usually within a minute. This works for all collaborators because the repo is public (Vercel's free plan blocks collaborators' commits on private repos). Pushes to other branches get their own preview link and do not touch the live site.
+
+If a push does not show up, check the Deployments tab of the `e-falcon-web` project in Vercel. `GROQ_API_KEY` is set there under Project Settings > Environment Variables; never commit it.
 
 ## Edit the numbers
 
